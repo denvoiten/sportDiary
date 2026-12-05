@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#162e2a">
+  <title>Дневник тренировок</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home">
+        <img src="./icon-192.png" width="37" height="37" alt="">
+        <span>Дневник тренировок</span>
+      </a>
+      <nav class="navigation" aria-label="Разделы дневника">
+        <a href="#home" data-section="home"><span class="nav-icon nav-history" aria-hidden="true"></span>Тренировки</a>
+        <a href="#exercises" data-section="exercises"><span class="nav-icon nav-exercises" aria-hidden="true"></span>Упражнения</a>
+        <a href="#data" data-section="data"><span class="nav-icon nav-data" aria-hidden="true"></span>Данные</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <p id="storage-message" class="notice notice-error" role="alert" hidden></p>
+    <div id="screen"></div>
+    <noscript><p class="notice notice-error">Для работы дневника включите JavaScript в браузере.</p></noscript>
+  </main>
+
+  <template id="home-template">
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Тренировки</h1>
+        <p id="active-training" class="hero-caption" hidden></p>
+        <button id="start-training" class="button button-lime" type="button">Начать тренировку</button>
+      </div>
+      <div class="hero-art" aria-hidden="true"><i></i><i></i><i></i></div>
+    </section>
+    <section class="history" aria-labelledby="history-title">
+      <div class="section-heading">
+        <h2 id="history-title">История тренировок</h2>
+        <a class="export-status" href="#data" data-export-status></a>
+      </div>
+      <ul id="history-list" class="history-list"></ul>
+      <div id="empty-history" class="empty-state" hidden>
+        <span class="empty-icon nav-history" aria-hidden="true"></span>
+        <p>Тренировок пока нет</p>
+      </div>
+    </section>
+  </template>
+
+  <template id="training-template">
+    <a class="back-link" href="#home">← К тренировкам</a>
+    <div class="section-heading screen-heading">
+      <div>
+        <h1>Тренировка</h1>
+        <p id="training-date" class="screen-caption"></p>
+      </div>
+      <span id="training-status" class="tag"></span>
+    </div>
+    <details id="exercise-picker" class="panel picker">
+      <summary>Добавить упражнение</summary>
+      <div class="picker-content">
+        <form id="pick-exercise" class="form-row">
+          <label class="field field-grow">Из списка
+            <select name="exercise" required></select>
+          </label>
+          <button class="button button-primary" type="submit">Добавить</button>
+        </form>
+        <div id="create-in-training" class="form-divider"></div>
+      </div>
+    </details>
+    <div id="training-entries" class="stack"></div>
+    <div class="training-actions">
+      <button id="finish-training" class="button button-primary" type="button">Завершить тренировку</button>
+      <button id="delete-training" class="button button-danger" type="button">Удалить тренировку</button>
+    </div>
+  </template>
+
+  <template id="exercises-template">
+    <div class="screen-heading"><h1>Упражнения</h1></div>
+    <section id="create-exercise" class="panel" aria-labelledby="create-title"></section>
+    <ul id="exercise-list" class="stack exercise-list"></ul>
+    <p id="empty-exercises" class="empty-state" hidden>Упражнений пока нет</p>
+  </template>
+
+  <template id="exercise-form-template">
+    <h2 id="create-title">Новое упражнение</h2>
+    <form class="form-row">
+      <label class="field field-grow">Название
+        <input name="name" type="text" maxlength="100" placeholder="Например, приседания" required>
+      </label>
+      <label class="field">Тип
+        <select name="type"><option value="силовое">Силовое</option><option value="кардио">Кардио</option></select>
+      </label>
+      <button class="button button-primary" type="submit">Добавить</button>
+    </form>
+  </template>
+
+  <template id="data-template">
+    <div class="screen-heading"><h1>Данные</h1></div>
+    <div class="data-grid">
+      <section class="panel" aria-labelledby="export-title">
+        <h2 id="export-title">Экспорт</h2>
+        <p class="panel-description">Скачайте JSON-файл со всеми упражнениями и тренировками.</p>
+        <button id="export-data" class="button button-primary" type="button">Скачать JSON</button>
+        <p class="export-status" data-export-status></p>
+      </section>
+      <section class="panel" aria-labelledby="import-title">
+        <h2 id="import-title">Импорт</h2>
+        <p class="panel-description">Выберите файл дневника. Новые записи добавятся, а совпавшие обновятся, если в файле более свежая версия.</p>
+        <button id="choose-file" class="button button-secondary" type="button">Выбрать JSON-файл</button>
+        <input id="import-file" type="file" accept=".json,application/json" hidden>
+      </section>
+    </div>
+    <p id="data-message" class="notice" role="status" hidden></p>
+  </template>
+</body>
+</html>
